@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="TẠO MÃ QR SINH VIÊN"
+            android:textColor="#0F172A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edt_student_code"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="12dp"
+            android:background="@android:drawable/edit_text"
+            android:hint="Nhập Mã sinh viên (VD: SV001)"
+            android:inputType="textCapCharacters"
+            android:paddingHorizontal="14dp" />
+
+        <EditText
+            android:id="@+id/edt_student_name"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="20dp"
+            android:background="@android:drawable/edit_text"
+            android:hint="Nhập Họ và tên (VD: Nguyen Van A)"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="14dp" />
+
+        <Button
+            android:id="@+id/btn_generate_qr"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="24dp"
+            android:text="Tạo mã QR"
+            android:textSize="16sp" />
+
+        <ImageView
+            android:id="@+id/img_qr_code"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_marginBottom="16dp"
+            android:background="#FFFFFF"
+            android:contentDescription="Mã QR sinh viên"
+            android:elevation="2dp"
+            android:padding="12dp" />
+
+        <TextView
+            android:id="@+id/tv_qr_content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nội dung mã QR sẽ hiển thị ở đây"
+            android:textColor="#475569"
+            android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>
