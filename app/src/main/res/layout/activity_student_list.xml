@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/ui_background" android:theme="@style/ThemeOverlay.QrUi" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="12dp" android:paddingBottom="12dp">
+        <androidx.appcompat.widget.AppCompatImageButton android:layout_width="48dp" android:layout_height="48dp" android:id="@+id/btn_back" android:src="@drawable/ui_ic_back" app:tint="@color/ui_text" android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp" android:contentDescription="@string/ui_quay_lai"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:paddingStart="4dp" android:paddingEnd="0dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Title" android:text="@string/ui_sinh_vien"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_danh_sach_theo_lop_hoc" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatImageButton android:layout_width="48dp" android:layout_height="48dp" android:id="@+id/btn_menu" android:src="@drawable/ui_ic_more" app:tint="@color/ui_text" android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp" android:contentDescription="@string/ui_tuy_chon"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:layout_weight="1" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="20dp">
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ui_ic_class" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:paddingStart="14dp" android:paddingEnd="0dp">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Label" android:id="@+id/tv_class_code" android:text="@string/ui_thong_tin_lop" tools:text="CNTT01"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:id="@+id/tv_class_name" android:text="@string/ui_chon_lop_hoc" tools:text="Công nghệ thông tin 01"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <Space android:layout_width="match_parent" android:layout_height="16dp"/>
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:hint="@string/ui_tim_mssv_hoac_ho_ten" app:startIconDrawable="@drawable/ui_ic_search" app:endIconMode="clear_text">
+            <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_search_student" android:inputType="text" android:imeOptions="actionSearch" android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <Space android:layout_width="match_parent" android:layout_height="16dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_danh_sach_sinh_vien" android:layout_weight="1"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/QrUi.Text.Label" android:id="@+id/tv_student_count" android:text="@string/ui_0_sinh_vien" tools:text="32 sinh viên"/>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="14dp">
+            <androidx.recyclerview.widget.RecyclerView android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/rv_students" android:clipToPadding="false" android:padding="2dp" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" tools:listitem="@layout/item_student" tools:itemCount="3"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/empty_state" android:gravity="center" android:padding="28dp" tools:visibility="gone">
+                <androidx.appcompat.widget.AppCompatImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ui_ic_students" app:tint="@color/ui_muted" android:importantForAccessibility="no" android:layout_gravity="center_horizontal"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:id="@+id/tv_empty" android:text="@string/ui_lop_chua_co_sinh_vien" android:gravity="center" android:layout_marginTop="16dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_them_sinh_vien_bang_ma_so_va_ho_ten" android:gravity="center" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+        </FrameLayout>
+        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_add_student" android:text="@string/ui_them_sinh_vien" app:icon="@drawable/ui_ic_plus" app:iconGravity="textStart" android:layout_marginTop="12dp"/>
+    </LinearLayout>
+</LinearLayout>

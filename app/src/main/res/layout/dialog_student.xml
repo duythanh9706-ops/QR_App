@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp" android:background="@color/ui_surface" android:theme="@style/ThemeOverlay.QrUi">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Title" android:text="@string/ui_thong_tin_sinh_vien"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_sinh_vien_se_duoc_them_vao_lop_dang_chon"/>
+    <Space android:layout_width="match_parent" android:layout_height="20dp"/>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_student_code" android:hint="@string/ui_ma_so_sinh_vien" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_student_code" android:inputType="textCapCharacters" android:maxLines="1" android:imeOptions="actionNext" tools:text="2024606001" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_student_name" android:hint="@string/ui_ho_va_ten" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_student_name" android:inputType="textCapSentences" android:maxLines="1" android:imeOptions="actionNext" tools:text="Nguyễn Minh An" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_save_student" android:text="@string/ui_luu_sinh_vien" app:iconGravity="textStart" android:layout_marginTop="8dp"/>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Text" android:id="@+id/btn_cancel" android:text="@string/ui_huy" app:iconGravity="textStart"/>
+</LinearLayout>

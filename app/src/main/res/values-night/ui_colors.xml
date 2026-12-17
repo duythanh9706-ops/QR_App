@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ui_primary">#AAC4FF</color>
+    <color name="ui_primary_soft">#24395F</color>
+    <color name="ui_background">#0F192A</color>
+    <color name="ui_surface">#19263B</color>
+    <color name="ui_text">#F2F5FC</color>
+    <color name="ui_secondary">#B9C7DF</color>
+    <color name="ui_muted">#97A9C5</color>
+    <color name="ui_border">#30425E</color>
+    <color name="ui_success">#83DEBD</color>
+    <color name="ui_success_soft">#173C35</color>
+    <color name="ui_warning">#FFD192</color>
+    <color name="ui_warning_soft">#463723</color>
+    <color name="ui_danger">#FFA8B4</color>
+    <color name="ui_danger_soft">#482837</color>
+    <color name="ui_hero_start">#173568</color>
+    <color name="ui_hero_end">#2457C5</color>
+    <color name="ui_white">#FFFFFF</color>
+    <color name="ui_scanner">#0D172A</color>
+</resources>

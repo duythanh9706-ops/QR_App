@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "code": "CNTT01",
+      "name": "Công nghệ thông tin 01",
+      "count": "32 sinh viên"
+    },
+    {
+      "code": "CNTT02",
+      "name": "Công nghệ thông tin 02",
+      "count": "28 sinh viên"
+    },
+    {
+      "code": "HTTT01",
+      "name": "Hệ thống thông tin 01",
+      "count": "35 sinh viên"
+    }
+  ]
+}

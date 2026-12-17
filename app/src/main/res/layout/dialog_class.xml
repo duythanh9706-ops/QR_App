@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp" android:background="@color/ui_surface" android:theme="@style/ThemeOverlay.QrUi">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Title" android:text="@string/ui_thong_tin_lop_hoc"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_dien_ma_lop_ten_lop_va_hoc_ky"/>
+    <Space android:layout_width="match_parent" android:layout_height="20dp"/>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_class_code" android:hint="@string/ui_ma_lop" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_class_code" android:inputType="textCapCharacters" android:maxLines="1" android:imeOptions="actionNext" tools:text="CNTT01" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_class_name" android:hint="@string/ui_ten_lop" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_class_name" android:inputType="textCapSentences" android:maxLines="1" android:imeOptions="actionNext" tools:text="Công nghệ thông tin 01" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_semester" android:hint="@string/ui_hoc_ky" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_semester" android:inputType="textCapSentences" android:maxLines="1" android:imeOptions="actionNext" tools:text="Học kỳ I · 2026–2027" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_save_class" android:text="@string/ui_luu_lop_hoc" app:iconGravity="textStart" android:layout_marginTop="8dp"/>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Text" android:id="@+id/btn_cancel" android:text="@string/ui_huy" app:iconGravity="textStart"/>
+</LinearLayout>

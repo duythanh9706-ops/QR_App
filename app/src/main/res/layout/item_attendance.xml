@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" style="@style/QrUi.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_marginBottom="12dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:clickable="true" android:focusable="true" android:theme="@style/ThemeOverlay.QrUi">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="48dp" android:layout_height="48dp" style="@style/QrUi.Text.Label" android:id="@+id/tv_student_initial" android:text="@string/ui_sv" tools:text="NA" android:gravity="center" android:background="@drawable/ui_bg_avatar" android:textSize="17sp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:paddingStart="12dp" android:paddingEnd="0dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:id="@+id/tv_student_name" android:text="@string/ui_" tools:text="@sample/students.json/data/name" android:textSize="16sp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:id="@+id/tv_student_code" android:text="@string/ui_" tools:text="@sample/students.json/data/code"/>
+            </LinearLayout>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="12dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:id="@+id/tv_attendance_status" android:text="@string/ui_chua_diem_danh" tools:text="Có mặt" android:background="@drawable/ui_bg_neutral" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp" tools:background="@drawable/ui_bg_success" tools:textColor="@color/ui_success"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:id="@+id/tv_attendance_time" android:text="@string/ui_" tools:text="08:02" android:layout_weight="1" android:gravity="end"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
