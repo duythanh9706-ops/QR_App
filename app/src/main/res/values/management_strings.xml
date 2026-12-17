@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="management_loading">Đang tải…</string>
+    <string name="management_refresh">Làm mới danh sách</string>
+    <string name="management_classes_count">%1$d lớp học</string>
+    <string name="management_classes_filtered">%1$d/%2$d lớp</string>
+    <string name="management_students_count">%1$d sinh viên</string>
+    <string name="management_students_filtered">%1$d/%2$d sinh viên</string>
+    <string name="management_no_semester">Chưa có thông tin học kỳ</string>
+    <string name="management_class_actions">Tùy chọn lớp %1$s</string>
+    <string name="management_student_actions">Tùy chọn sinh viên %1$s</string>
+    <string name="management_code_locked">Mã được giữ nguyên khi sửa thông tin.</string>
+    <string name="management_required_class_code">Vui lòng nhập mã lớp.</string>
+    <string name="management_required_class_name">Vui lòng nhập tên lớp.</string>
+    <string name="management_required_student_code">Vui lòng nhập mã số sinh viên.</string>
+    <string name="management_required_student_name">Vui lòng nhập họ và tên.</string>
+    <string name="management_duplicate_class">Mã lớp đã tồn tại.</string>
+    <string name="management_duplicate_student">MSSV đã tồn tại trong danh sách sinh viên.</string>
+    <string name="management_save_failed">Chưa lưu được thông tin. Vui lòng thử lại.</string>
+    <string name="management_database_error">Không thể truy cập dữ liệu. Vui lòng thử lại.</string>
+    <string name="management_class_missing">Lớp học không còn tồn tại.</string>
+    <string name="management_student_missing">Sinh viên không còn trong lớp này.</string>
+    <string name="management_class_saved">Đã lưu lớp học.</string>
+    <string name="management_student_saved">Đã lưu sinh viên.</string>
+    <string name="management_class_deleted">Đã xóa lớp học.</string>
+    <string name="management_student_deleted">Đã xóa sinh viên.</string>
+    <string name="management_delete">Xóa</string>
+    <string name="management_delete_class_title">Xóa lớp học?</string>
+    <string name="management_delete_class_message">Xóa lớp %1$s (%2$s) sẽ xóa cả sinh viên, buổi học và kết quả điểm danh của lớp. Bạn có muốn tiếp tục?</string>
+    <string name="management_delete_student_title">Xóa sinh viên?</string>
+    <string name="management_delete_student_message">Xóa %1$s (%2$s) sẽ xóa cả kết quả điểm danh của sinh viên này. Bạn có muốn tiếp tục?</string>
+    <string name="management_load_failed">Chưa tải được danh sách</string>
+    <string name="management_tap_retry">Chạm vào đây để thử lại.</string>
+    <string name="management_no_matches">Không tìm thấy kết quả</string>
+    <string name="management_try_search">Thử từ khóa khác hoặc xóa nội dung tìm kiếm.</string>
+</resources>

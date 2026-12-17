@@ -51,10 +51,10 @@ Không thêm `android:onClick` trỏ tới hàm chưa tồn tại. Form dùng Te
 
 ## Phạm vi còn lại
 
-Đây là bộ giao diện để ghép code, chưa phải ứng dụng có đủ đăng nhập, CRUD, QR, thống kê hoặc xuất CSV. Các nhiệm vụ Java, Adapter, slide và video trong giai đoạn tiếp theo vẫn được theo dõi riêng.
+Nhiệm vụ số 8 đã nối quản lý lớp/sinh viên với SQLite, gồm CRUD, tìm kiếm và Adapter. Xem TASK8_MANAGEMENT.md để chạy và kiểm tra. Đăng nhập, QR, lịch sử/thống kê, xuất CSV, slide và video vẫn được theo dõi riêng.
 
 ## Cấu hình đi kèm và kiểm tra
 
-Project dùng RecyclerView 1.4.0. ClassListActivity là Activity khung đã khai báo trong Manifest; Java hiện chỉ nạp layout và xử lý khoảng trống thanh hệ thống. Các màn hình còn lại cần người phụ trách nối controller theo bảng ID ở trên.
+Project dùng RecyclerView 1.4.0. ClassListActivity và StudentListActivity đã nối chức năng quản lý qua DatabaseHelper. Dashboard đã mở được danh sách lớp và cập nhật tổng số lớp/sinh viên. Các màn hình khác cần người phụ trách nối controller theo bảng ID ở trên.
 
-Đã chạy thành công `:app:assembleDebug :app:lintDebug` với AGP 9.4.1 và Gradle 9.6.0 trên bản sao có cùng mã nguồn. Lint còn cảnh báo tài nguyên chưa được các Activity/Java tham chiếu trong giai đoạn thiết kế UI. Chưa kiểm thử nghiệp vụ đăng nhập, CRUD, điểm danh hay CSV.
+Đã chạy thành công `:app:assembleDebug :app:lintDebug` với AGP 9.4.1 và Gradle 9.6.0 trên bản sao có cùng mã nguồn. Lint còn cảnh báo tài nguyên chưa được các Activity/Java tham chiếu trong giai đoạn thiết kế UI. Trạng thái kiểm tra module quản lý được ghi trong TASK8_MANAGEMENT.md; đăng nhập, QR và CSV chưa kiểm thử.
