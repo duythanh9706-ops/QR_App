@@ -6,22 +6,25 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.example.qrattendanceapp.auth.PasswordHasher;
 import com.example.qrattendanceapp.model.Attendance; // <-- Dòng 2 đã sửa
 import com.example.qrattendanceapp.model.ClassModel; // <-- Dòng 3 đã sửa
 import com.example.qrattendanceapp.model.Session;    // <-- Dòng 4 đã sửa
 import com.example.qrattendanceapp.model.Student;    // <-- Dòng 5 đã sửa
 
+import java.security.MessageDigest;
 import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "qr_attendance.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     public static final String TABLE_CLASSES = "classes";
     public static final String TABLE_STUDENTS = "students";
     public static final String TABLE_SESSIONS = "sessions";
     public static final String TABLE_ATTENDANCE = "attendance";
+    private static final String TABLE_USERS = "users";
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -67,15 +70,70 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "UNIQUE(session_code, student_code), " +
                 "FOREIGN KEY(session_code) REFERENCES " + TABLE_SESSIONS + "(session_code) ON DELETE CASCADE, " +
                 "FOREIGN KEY(student_code) REFERENCES " + TABLE_STUDENTS + "(student_code) ON DELETE CASCADE)");
+
+        createUsersTable(db);
+    }
+
+    public long registerUser(String username, byte[] passwordHash, byte[] passwordSalt) {
+        ContentValues values = new ContentValues();
+        values.put("username", username);
+        values.put("password_hash", passwordHash);
+        values.put("password_salt", passwordSalt);
+
+        SQLiteDatabase db = getWritableDatabase();
+        return db.insertWithOnConflict(
+                TABLE_USERS,
+                null,
+                values,
+                SQLiteDatabase.CONFLICT_IGNORE
+        );
+    }
+
+    public long authenticateUser(String username, String password) {
+        SQLiteDatabase db = getReadableDatabase();
+
+        try (Cursor cursor = db.query(
+                TABLE_USERS,
+                new String[]{"id", "password_hash", "password_salt"},
+                "username = ?",
+                new String[]{username},
+                null, null, null
+        )) {
+            if (!cursor.moveToFirst()) {
+                return -1;
+            }
+
+            long userId = cursor.getLong(0);
+            byte[] savedHash = cursor.getBlob(1);
+            byte[] savedSalt = cursor.getBlob(2);
+            byte[] enteredHash = PasswordHasher.hash(password, savedSalt);
+
+            return MessageDigest.isEqual(savedHash, enteredHash) ? userId : -1;
+        }
+    }
+
+    public boolean userExists(long userId) {
+        try (Cursor cursor = getReadableDatabase().query(
+                TABLE_USERS, new String[]{"id"}, "id = ?",
+                new String[]{String.valueOf(userId)},
+                null, null, null, "1")) {
+            return cursor.moveToFirst();
+        }
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ATTENDANCE);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_SESSIONS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_STUDENTS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CLASSES);
-        onCreate(db);
+        if (oldVersion < 2) {
+            createUsersTable(db);
+        }
+    }
+
+    private void createUsersTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + TABLE_USERS + " (" +
+                "id INTEGER PRIMARY KEY, " +
+                "username TEXT NOT NULL UNIQUE, " +
+                "password_hash BLOB NOT NULL, " +
+                "password_salt BLOB NOT NULL)");
     }
 
     // ==================== 1. CRUD LỚP HỌC ====================

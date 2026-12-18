@@ -11,12 +11,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.qrattendanceapp.activity.GenerateQRActivity;
+import com.example.qrattendanceapp.activity.LoginActivity;
 import com.example.qrattendanceapp.activity.ScanQRActivity;
+import com.example.qrattendanceapp.auth.LoginSession;
 import com.example.qrattendanceapp.database.DatabaseHelper;
 import com.example.qrattendanceapp.management.ManagementData;
 import com.example.qrattendanceapp.model.ClassModel;
 import com.example.qrattendanceapp.model.Session;
 import com.example.qrattendanceapp.model.Student;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.text.NumberFormat;
@@ -57,7 +60,18 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, "Chức năng Thống kê & Xuất CSV đang chờ ghép từ nhánh Bình", Toast.LENGTH_SHORT).show());
 
         findViewById(R.id.btn_account).setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng Tài khoản / Đăng nhập đang chờ ghép từ nhánh Bình", Toast.LENGTH_SHORT).show());
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.ui_dang_xuat)
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(R.string.ui_dang_xuat, (dialog, which) -> {
+                            LoginSession.clear(this);
+
+                            Intent intent = new Intent(this, LoginActivity.class);
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                                    | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                        })
+                        .show());
     }
 
     @Override
