@@ -50,4 +50,5 @@ dependencies {
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation("com.google.zxing:core:3.5.3")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
 }
