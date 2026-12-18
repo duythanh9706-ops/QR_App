@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" style="@style/QrUi.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_marginBottom="12dp" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:clickable="true" android:focusable="true" android:theme="@style/ThemeOverlay.QrUi">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:id="@+id/tv_session_name" android:text="@string/ui_" tools:text="Buổi 03" android:layout_weight="1" android:textSize="16sp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/QrUi.Text.Label" android:id="@+id/tv_session_rate" android:text="@string/ui_" tools:text="91%"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:id="@+id/tv_session_summary" android:text="@string/ui_" tools:text="29 có mặt · 3 vắng" android:layout_marginTop="6dp"/>
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/progress_session_rate" android:layout_marginTop="12dp" android:indeterminate="false" android:progress="0" tools:progress="91" app:trackThickness="7dp" app:trackCornerRadius="4dp" app:indicatorColor="@color/ui_primary" app:trackColor="@color/ui_primary_soft"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

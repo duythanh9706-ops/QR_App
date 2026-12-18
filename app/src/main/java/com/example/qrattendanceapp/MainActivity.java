@@ -2,53 +2,85 @@ package com.example.qrattendanceapp;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.qrattendanceapp.activity.GenerateQRActivity;
 import com.example.qrattendanceapp.activity.ScanQRActivity;
 import com.example.qrattendanceapp.database.DatabaseHelper;
+import com.example.qrattendanceapp.management.ManagementData;
 import com.example.qrattendanceapp.model.ClassModel;
 import com.example.qrattendanceapp.model.Session;
 import com.example.qrattendanceapp.model.Student;
+import com.google.android.material.snackbar.Snackbar;
+
+import java.text.NumberFormat;
 
 public class MainActivity extends AppCompatActivity {
+    private int summaryVersion;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
         DatabaseHelper dbHelper = new DatabaseHelper(this);
         seedSampleDataIfEmpty(dbHelper);
 
-        Button btnOpenGenerate = findViewById(R.id.btn_open_generate);
-        Button btnOpenScan = findViewById(R.id.btn_open_scan);
-        Button btnOpenClasses = findViewById(R.id.btn_open_classes);
-        Button btnOpenHistory = findViewById(R.id.btn_open_history);
-        TextView tvSampleInfo = findViewById(R.id.tv_sample_info);
-
-        tvSampleInfo.setText("Dữ liệu mẫu sẵn có để test QR:\n" +
-                "• Lớp: IT6029 — Lập trình Android\n" +
-                "• Buổi học: BUOI01\n" +
-                "• Sinh viên: SV001 (Nguyen Van A), SV002 (Tran Thi B)");
-
-        btnOpenGenerate.setOnClickListener(v ->
-                startActivity(new Intent(this, GenerateQRActivity.class)));
-
-        btnOpenScan.setOnClickListener(v ->
+        // Chức năng lõi (Thành)
+        findViewById(R.id.btn_scan_qr).setOnClickListener(v ->
                 startActivity(new Intent(this, ScanQRActivity.class)));
 
-        // Chờ ghép màn hình Quản lý của Trường
-        btnOpenClasses.setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng Quản lý Lớp & SV đang chờ ghép từ nhánh Trường", Toast.LENGTH_SHORT).show());
+        findViewById(R.id.card_generate_qr).setOnClickListener(v ->
+                startActivity(new Intent(this, GenerateQRActivity.class)));
 
-        // Chờ ghép màn hình Lịch sử & Xuất CSV của Trường / Bình
-        btnOpenHistory.setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng Lịch sử & Báo cáo đang chờ ghép từ nhánh Trường & Bình", Toast.LENGTH_SHORT).show());
+        // Chức năng Quản lý Lớp & Sinh viên (Trường)
+        findViewById(R.id.card_classes).setOnClickListener(v ->
+                startActivity(new Intent(this, ClassListActivity.class)));
+
+        // Chờ ghép màn hình Lịch sử (Trường) & Đăng nhập / Thống kê (Bình)
+        findViewById(R.id.card_history).setOnClickListener(v ->
+                Toast.makeText(this, "Chức năng Lịch sử điểm danh đang chờ ghép từ nhánh Trường", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.card_stats).setOnClickListener(v ->
+                Toast.makeText(this, "Chức năng Thống kê & Xuất CSV đang chờ ghép từ nhánh Bình", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.btn_account).setOnClickListener(v ->
+                Toast.makeText(this, "Chức năng Tài khoản / Đăng nhập đang chờ ghép từ nhánh Bình", Toast.LENGTH_SHORT).show());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        final int version = ++summaryVersion;
+        ManagementData.run(getApplicationContext(), ManagementData::loadClasses,
+                new ManagementData.Result<ManagementData.ClassSnapshot>() {
+                    @Override
+                    public void onSuccess(ManagementData.ClassSnapshot value) {
+                        if (isDestroyed() || isFinishing() || version != summaryVersion) return;
+                        NumberFormat numbers = NumberFormat.getIntegerInstance();
+                        ((TextView) findViewById(R.id.tv_total_classes)).setText(numbers.format(value.rows.size()));
+                        ((TextView) findViewById(R.id.tv_total_students)).setText(numbers.format(value.totalStudents));
+                    }
+
+                    @Override
+                    public void onError(Exception error) {
+                        if (isDestroyed() || isFinishing() || version != summaryVersion) return;
+                        Snackbar.make(findViewById(R.id.main), R.string.management_database_error,
+                                Snackbar.LENGTH_LONG).show();
+                    }
+                });
     }
 
     // Tự nạp 1 lớp, 1 buổi học và 2 sinh viên mẫu khi app chạy lần đầu để test QR ngay

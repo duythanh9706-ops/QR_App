@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_account" android:title="@string/ui_tai_khoan" android:icon="@drawable/ui_ic_user" app:showAsAction="never"/>
+    <item android:id="@+id/action_refresh" android:title="@string/ui_lam_moi_du_lieu" android:icon="@drawable/ui_ic_history" app:showAsAction="never"/>
+    <item android:id="@+id/action_logout" android:title="@string/ui_dang_xuat" android:icon="@drawable/ui_ic_back" app:showAsAction="never"/>
+</menu>

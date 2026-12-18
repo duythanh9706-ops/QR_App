@@ -23,7 +23,6 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -33,6 +32,14 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.ScanQRActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ClassListActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".StudentListActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

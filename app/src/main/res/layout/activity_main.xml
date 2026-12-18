@@ -1,76 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F8FAFC"
-    android:fitsSystemWindows="true">
-
-    <LinearLayout
-        android:id="@+id/main"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="8dp"
-            android:text="HỆ THỐNG ĐIỂM DANH QR"
-            android:textColor="#0F172A"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="28dp"
-            android:text="Bảng điều khiển giảng viên"
-            android:textColor="#64748B"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/btn_open_generate"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="14dp"
-            android:text="1. Tạo mã QR Sinh viên"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btn_open_scan"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="14dp"
-            android:text="2. Quét mã QR Điểm danh"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btn_open_classes"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="14dp"
-            android:text="3. Quản lý Lớp &amp; Sinh viên"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btn_open_history"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="24dp"
-            android:text="4. Lịch sử &amp; Xuất báo cáo"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/tv_sample_info"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#E0F2FE"
-            android:lineSpacingExtra="4dp"
-            android:padding="16dp"
-            android:textColor="#0369A1"
-            android:textSize="13sp" />
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/ui_background" android:theme="@style/ThemeOverlay.QrUi" tools:context=".MainActivity" android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <androidx.appcompat.widget.AppCompatImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/ui_ic_qr" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:paddingStart="12dp" android:paddingEnd="0dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_qr_campus"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Label" android:text="@string/ui_diem_danh_sinh_vien"/>
+            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatImageButton android:layout_width="48dp" android:layout_height="48dp" android:id="@+id/btn_account" android:src="@drawable/ui_ic_user" app:tint="@color/ui_text" android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp" android:contentDescription="@string/ui_tai_khoan_giang_vien"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ui_bg_hero" android:padding="22dp" android:layout_marginTop="22dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_moi_buoi_hoc_mot_ket_noi" android:textColor="#DDE8FF" android:letterSpacing="0.08"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Display" android:text="@string/ui_diem_danh_gon_day_hoc_tron" android:textColor="@color/ui_white" android:layout_marginTop="12dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Body" android:text="@string/ui_tao_ma_qr_ghi_nhan_chuyen_can_va_theo_doi_lop_hoc_cua_ban" android:textColor="#E4ECFF" android:layout_marginTop="10dp"/>
+            <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_scan_qr" android:text="@string/ui_quet_qr_diem_danh" app:icon="@drawable/ui_ic_scan" app:iconGravity="textStart" android:layout_marginTop="20dp" app:backgroundTint="@color/ui_white" android:textColor="#173568" app:iconTint="#173568"/>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="22dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_tong_quan_lop_hoc"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Card" android:layout_weight="1" android:layout_margin="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ui_ic_class" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Metric" android:id="@+id/tv_total_classes" android:text="@string/ui_" tools:text="03" android:layout_marginTop="10dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_lop_hoc"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Card" android:layout_weight="1" android:layout_margin="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ui_ic_students" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Metric" android:id="@+id/tv_total_students" android:text="@string/ui_" tools:text="95" android:layout_marginTop="10dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_sinh_vien"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="18dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_cong_viec_cua_ban"/>
+        <Space android:layout_width="match_parent" android:layout_height="10dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Card" android:id="@+id/card_classes" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true" android:minHeight="164dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ui_ic_class" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_quan_ly_lop" android:layout_marginTop="14dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_lop_hoc_va_sinh_vien" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Card" android:id="@+id/card_generate_qr" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true" android:minHeight="164dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ui_ic_qr" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_tao_ma_qr" android:layout_marginTop="14dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_bat_dau_buoi_diem_danh" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Card" android:id="@+id/card_history" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true" android:minHeight="164dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ui_ic_history" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_lich_su" android:layout_marginTop="14dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_xem_lai_tung_buoi_hoc" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Card" android:id="@+id/card_stats" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true" android:minHeight="164dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ui_ic_stats" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_thong_ke" android:layout_marginTop="14dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_theo_doi_chuyen_can" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="16dp"/>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <androidx.appcompat.widget.AppCompatImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ui_ic_info" app:tint="@color/ui_primary" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_chon_mot_lop_de_bat_dau_buoi_diem_danh_moi" android:layout_weight="1" android:paddingStart="12dp" android:paddingEnd="0dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

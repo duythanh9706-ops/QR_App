@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp" android:background="@color/ui_surface" android:theme="@style/ThemeOverlay.QrUi">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Title" android:text="@string/ui_buoi_diem_danh_moi"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_thiet_lap_thong_tin_truoc_khi_tao_ma_qr"/>
+    <Space android:layout_width="match_parent" android:layout_height="20dp"/>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_session_code" android:hint="@string/ui_ma_buoi_hoc" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_session_code" android:inputType="textCapCharacters" android:maxLines="1" android:imeOptions="actionNext" tools:text="BUOI03" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_session_date" android:hint="@string/ui_ngay_hoc" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_session_date" android:inputType="date" android:maxLines="1" android:imeOptions="actionNext" tools:text="17/12/2026" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_session_note" android:hint="@string/ui_ghi_chu" android:layout_marginBottom="12dp">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_session_note" android:inputType="textCapSentences" android:maxLines="1" android:imeOptions="actionNext" tools:text="Buổi học lý thuyết" android:importantForAutofill="auto"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_save_session" android:text="@string/ui_tao_buoi_hoc" app:iconGravity="textStart" android:layout_marginTop="8dp"/>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Text" android:id="@+id/btn_cancel" android:text="@string/ui_huy" app:iconGravity="textStart"/>
+</LinearLayout>

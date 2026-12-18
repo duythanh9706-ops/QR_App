@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/ui_background" android:theme="@style/ThemeOverlay.QrUi" android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="56dp" android:layout_height="56dp" android:src="@drawable/ui_ic_qr" app:tint="@color/ui_primary" android:importantForAccessibility="no" android:layout_gravity="center_horizontal" android:layout_marginTop="24dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Title" android:text="@string/ui_qr_campus" android:gravity="center" android:layout_marginTop="12dp"/>
+        <Space android:layout_width="match_parent" android:layout_height="36dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Display" android:text="@string/ui_chao_mung_tro_lai"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Body" android:text="@string/ui_dang_nhap_de_quan_ly_lop_hoc_va_diem_danh_sinh_vien" android:layout_marginTop="12dp" android:textColor="@color/ui_secondary"/>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Card" android:layout_marginTop="28dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:text="@string/ui_dang_nhap_giang_vien"/>
+                <Space android:layout_width="match_parent" android:layout_height="20dp"/>
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_username" android:hint="@string/ui_tai_khoan" android:layout_marginBottom="12dp">
+                    <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_username" android:inputType="textEmailAddress" android:maxLines="1" android:imeOptions="actionNext" android:importantForAutofill="auto"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input" android:id="@+id/til_password" android:hint="@string/ui_mat_khau" android:layout_marginBottom="12dp" app:endIconMode="password_toggle">
+                    <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_password" android:inputType="textPassword" android:maxLines="1" android:imeOptions="actionNext" android:importantForAutofill="auto"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.checkbox.MaterialCheckBox android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/cb_remember_me" android:minHeight="48dp" android:text="@string/ui_ghi_nho_dang_nhap"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:id="@+id/tv_login_error" android:text="@string/ui_thong_tin_dang_nhap_chua_hop_le" android:textColor="@color/ui_danger" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
+                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_login" android:text="@string/ui_dang_nhap" app:iconGravity="textStart" android:layout_marginTop="16dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <Space android:layout_width="match_parent" android:layout_height="24dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_moi_buoi_hoc_deu_duoc_ghi_nhan" android:gravity="center"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

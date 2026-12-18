@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp" android:background="@color/ui_surface" android:theme="@style/ThemeOverlay.QrUi">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Title" android:text="@string/ui_diem_danh_thu_cong"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_bo_sung_hoac_dieu_chinh_ket_qua_cho_sinh_vien"/>
+    <Space android:layout_width="match_parent" android:layout_height="20dp"/>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Input.Dropdown" android:id="@+id/til_student" android:hint="@string/ui_sinh_vien" android:layout_marginBottom="12dp" app:endIconMode="dropdown_menu">
+        <AutoCompleteTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/et_student" android:inputType="none" android:maxLines="1" android:imeOptions="actionNext" android:hint="@string/ui_sinh_vien" tools:text="2024606001 · Nguyễn Minh An" android:importantForAutofill="no"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/rg_attendance_status" android:checkedButton="@id/radio_present">
+        <com.google.android.material.radiobutton.MaterialRadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/radio_present" android:text="@string/ui_co_mat" android:minHeight="48dp"/>
+        <com.google.android.material.radiobutton.MaterialRadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/radio_absent" android:text="@string/ui_vang" android:minHeight="48dp"/>
+    </RadioGroup>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_save_attendance" android:text="@string/ui_luu_ket_qua" app:iconGravity="textStart" android:layout_marginTop="8dp"/>
+    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Text" android:id="@+id/btn_cancel" android:text="@string/ui_huy" app:iconGravity="textStart"/>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_filter" android:title="@string/ui_loc_danh_sach" android:icon="@drawable/ui_ic_filter" app:showAsAction="never"/>
+    <item android:id="@+id/action_export_csv" android:title="@string/ui_xuat_csv" android:icon="@drawable/ui_ic_download" app:showAsAction="never"/>
+    <item android:id="@+id/action_share" android:title="@string/ui_chia_se_danh_sach" android:icon="@drawable/ui_ic_share" app:showAsAction="never"/>
+</menu>

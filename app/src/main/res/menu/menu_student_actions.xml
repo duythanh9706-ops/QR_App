@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_student_qr" android:title="@string/ui_xem_ma_qr_sinh_vien" android:icon="@drawable/ui_ic_qr" app:showAsAction="never"/>
+    <item android:id="@+id/action_edit_student" android:title="@string/ui_sua_thong_tin" android:icon="@drawable/ui_ic_edit" app:showAsAction="never"/>
+    <item android:id="@+id/action_delete_student" android:title="@string/ui_xoa_sinh_vien" android:icon="@drawable/ui_ic_delete" app:showAsAction="never"/>
+</menu>

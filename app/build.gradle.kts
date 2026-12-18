@@ -19,6 +19,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Optional isolated app/storage for management instrumentation tests.
+            if (providers.gradleProperty("task8Qa").orNull == "true") {
+                applicationIdSuffix = ".task8qa"
+                versionNameSuffix = "-task8qa"
+            }
+        }
         release {
             optimization {
                 enable = false
@@ -42,4 +49,5 @@ dependencies {
     // Thư viện ZXing hỗ trợ tạo và quét mã QR
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation("com.google.zxing:core:3.5.3")
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_edit_class" android:title="@string/ui_sua_lop_hoc" android:icon="@drawable/ui_ic_edit" app:showAsAction="never"/>
+    <item android:id="@+id/action_delete_class" android:title="@string/ui_xoa_lop_hoc" android:icon="@drawable/ui_ic_delete" app:showAsAction="never"/>
+</menu>
