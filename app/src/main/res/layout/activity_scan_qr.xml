@@ -1,25 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/ui_background" android:theme="@style/ThemeOverlay.QrUi" android:orientation="vertical">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="12dp" android:paddingBottom="12dp">
-        <androidx.appcompat.widget.AppCompatImageButton android:layout_width="48dp" android:layout_height="48dp" android:id="@+id/btn_back" android:src="@drawable/ui_ic_back" app:tint="@color/ui_text" android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp" android:contentDescription="@string/ui_quay_lai"/>
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:paddingStart="4dp" android:paddingEnd="0dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Title" android:text="@string/ui_quet_ma_qr"/>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/ui_ghi_nhan_diem_danh_nhanh" android:layout_marginTop="3dp"/>
-        </LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="24dp"
+            android:text="QUÉT QR ĐIỂM DANH"
+            android:textColor="#0F172A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="Mã buổi học đang điểm danh"
+            android:textColor="#334155"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edt_session_code"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            android:background="@android:drawable/edit_text"
+            android:hint="Nhập Mã buổi học (VD: BUOI01)"
+            android:inputType="textCapCharacters"
+            android:paddingHorizontal="14dp"
+            android:text="BUOI01" />
+
+        <Button
+            android:id="@+id/btn_start_scan"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginBottom="20dp"
+            android:text="Mở Camera Quét Mã QR"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tv_session_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="#E0F2FE"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="Số sinh viên đã có mặt: 0"
+            android:textColor="#0369A1"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_scan_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:lineSpacingExtra="4dp"
+            android:minHeight="130dp"
+            android:padding="18dp"
+            android:text="Trạng thái: Sẵn sàng quét mã QR sinh viên..."
+            android:textColor="#334155"
+            android:textSize="15sp" />
     </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:layout_weight="1" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="16dp">
-        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Card">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Label" android:text="@string/ui_buoi_diem_danh"/>
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Section" android:id="@+id/tv_session_name" android:text="@string/ui_chon_buoi_hoc" tools:text="Buổi 03 · CNTT01"/>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="0dp" android:id="@+id/scanner_container" android:layout_weight="1" style="@style/QrUi.Card" app:cardBackgroundColor="@color/ui_scanner" app:cardCornerRadius="24dp" app:strokeWidth="0dp" app:contentPadding="12dp" android:layout_marginTop="16dp">
-            <com.journeyapps.barcodescanner.DecoratedBarcodeView android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/barcode_scanner" app:zxing_framing_rect_width="220dp" app:zxing_framing_rect_height="220dp" app:zxing_scanner_layout="@layout/view_qr_scanner"/>
-            <ImageView android:layout_width="220dp" android:layout_height="220dp" android:layout_gravity="center" android:src="@drawable/ui_scan_frame" android:importantForAccessibility="no"/>
-        </com.google.android.material.card.MaterialCardView>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:id="@+id/tv_scan_status" android:text="@string/ui_san_sang_quet_ma_cua_sinh_vien" android:gravity="center" android:layout_marginTop="16dp" android:accessibilityLiveRegion="polite"/>
-        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Outlined" android:id="@+id/btn_toggle_flash" android:text="@string/ui_bat_den_pin" app:icon="@drawable/ui_ic_flash" app:iconGravity="textStart" android:layout_marginTop="12dp"/>
-        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Text" android:id="@+id/btn_manual_attendance" android:text="@string/ui_diem_danh_thu_cong" app:iconGravity="textStart"/>
-    </LinearLayout>
-</LinearLayout>
+</ScrollView>
