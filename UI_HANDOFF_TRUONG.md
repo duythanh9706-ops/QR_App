@@ -13,8 +13,8 @@ Phạm vi: STT 5 và 6, giai đoạn thiết kế UI/UX trong bảng phân công
 | activity_generate_qr | et_class, et_session, iv_qr, tv_qr_hint, tv_session_code, btn_generate_qr, btn_save_qr | Thành |
 | activity_scan_qr | barcode_scanner (DecoratedBarcodeView), scanner_container, tv_session_name, tv_scan_status, btn_toggle_flash, btn_manual_attendance | Thành |
 | activity_attendance_result | iv_result_icon, tv_result_title, tv_result_message, tv_result_student_name, tv_result_student_code, tv_result_class, tv_result_time, btn_scan_again, btn_view_attendance | Thành |
-| activity_attendance_history | et_session, tv_present_count, tv_absent_count, tv_total_count, rv_attendance, btn_export_csv, btn_add_attendance | Trường; Bình nối xuất CSV |
-| activity_stats | et_class, progress_attendance_rate, tv_attendance_rate, tv_total_students, tv_total_sessions, tv_total_present, tv_total_absent, rv_statistics, tv_stats_empty, btn_export_stats | Nhóm chốt người viết thống kê; Bình nối xuất CSV |
+| activity_attendance_history | et_class, et_session, et_search_attendance, tv_present_count, tv_absent_count, tv_total_count, rv_attendance, btn_export_csv, btn_add_attendance | Trường; Bình nối xuất CSV |
+| activity_stats | et_class, et_session, progress_attendance_rate, tv_attendance_rate, tv_total_students, tv_total_sessions, tv_total_present, tv_total_absent, rv_statistics, tv_stats_empty, btn_export_stats | Trường; Bình nối xuất CSV |
 
 ## Item và hộp thoại
 
@@ -51,10 +51,10 @@ Không thêm `android:onClick` trỏ tới hàm chưa tồn tại. Form dùng Te
 
 ## Phạm vi còn lại
 
-Nhiệm vụ số 8 đã nối quản lý lớp/sinh viên với SQLite, gồm CRUD, tìm kiếm và Adapter. Xem TASK8_MANAGEMENT.md để chạy và kiểm tra. Đăng nhập, QR, lịch sử/thống kê, xuất CSV, slide và video vẫn được theo dõi riêng.
+Nhiệm vụ số 8 đã nối quản lý lớp/sinh viên với SQLite, gồm CRUD, tìm kiếm và Adapter. Xem TASK8_MANAGEMENT.md để chạy và kiểm tra. Nhiệm vụ số 11 đã nối AttendanceHistoryActivity và StatsActivity; xem TASK11_ATTENDANCE.md. Đăng nhập, QR, xuất CSV, slide và video vẫn được theo dõi riêng.
 
 ## Cấu hình đi kèm và kiểm tra
 
-Project dùng RecyclerView 1.4.0. ClassListActivity và StudentListActivity đã nối chức năng quản lý qua DatabaseHelper. Dashboard đã mở được danh sách lớp và cập nhật tổng số lớp/sinh viên. Các màn hình khác cần người phụ trách nối controller theo bảng ID ở trên.
+Project dùng RecyclerView 1.4.0. ClassListActivity và StudentListActivity đã nối chức năng quản lý qua DatabaseHelper. Dashboard mở được danh sách lớp, lịch sử và thống kê; cập nhật tổng số lớp/sinh viên. Các màn hình khác cần người phụ trách nối controller theo bảng ID ở trên.
 
 Đã chạy thành công `:app:assembleDebug :app:lintDebug` với AGP 9.4.1 và Gradle 9.6.0 trên bản sao có cùng mã nguồn. Lint còn cảnh báo tài nguyên chưa được các Activity/Java tham chiếu trong giai đoạn thiết kế UI. Trạng thái kiểm tra module quản lý được ghi trong TASK8_MANAGEMENT.md; đăng nhập, QR và CSV chưa kiểm thử.

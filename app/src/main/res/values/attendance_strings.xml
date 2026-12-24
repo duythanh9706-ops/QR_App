@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="attendance_class_label">%1$s · %2$s</string>
+    <string name="attendance_session_label">%1$s · %2$s</string>
+    <string name="attendance_all_sessions">Tất cả buổi học</string>
+    <string name="attendance_no_classes">Chưa có lớp học</string>
+    <string name="attendance_no_sessions">Lớp chưa có buổi học</string>
+    <string name="attendance_no_students">Lớp chưa có sinh viên</string>
+    <string name="attendance_empty_help">Chọn lớp và buổi học đã tạo để xem điểm danh. Sinh viên chưa có bản ghi được tính là Vắng.</string>
+    <string name="attendance_roster_note">Dựa trên danh sách sinh viên hiện tại của lớp. Chưa có bản ghi được tính là Vắng. Chạm sinh viên để sửa điểm danh.</string>
+    <string name="attendance_stats_note">Có mặt / (Có mặt + Vắng) trong các buổi đã chọn, dựa trên danh sách sinh viên hiện tại. Chạm một buổi để xem và sửa điểm danh.</string>
+    <string name="attendance_absent_unrecorded">Vắng · chưa ghi nhận</string>
+    <string name="attendance_no_time">Chưa có thời gian ghi nhận</string>
+    <string name="attendance_search">Tìm MSSV hoặc họ tên</string>
+    <string name="attendance_choose_student">Vui lòng chọn sinh viên trong lớp.</string>
+    <string name="attendance_manual_context">Buổi: %1$s. Bản ghi mới lưu thời gian hiện tại; sửa trạng thái giữ thời gian ghi nhận gốc.</string>
+    <string name="attendance_changed">Điểm danh đã thay đổi. Đã tải lại, vui lòng kiểm tra rồi sửa lại.</string>
+    <string name="attendance_selection_missing">Buổi học hoặc sinh viên không còn thuộc lớp này. Vui lòng chọn lại.</string>
+    <string name="attendance_save_failed">Chưa lưu được điểm danh. Vui lòng thử lại.</string>
+    <string name="attendance_saved">Đã lưu điểm danh và cập nhật thống kê.</string>
+    <string name="attendance_percent">%1$d%%</string>
+    <string name="attendance_session_summary">%1$d có mặt · %2$d vắng</string>
+    <string name="attendance_go_stats">Xem thống kê</string>
+</resources>

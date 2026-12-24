@@ -49,12 +49,12 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.card_classes).setOnClickListener(v ->
                 startActivity(new Intent(this, ClassListActivity.class)));
 
-        // Chờ ghép màn hình Lịch sử (Trường) & Đăng nhập / Thống kê (Bình)
+        // Lịch sử và Thống kê (Trường); Tài khoản / Đăng nhập (Bình)
         findViewById(R.id.card_history).setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng Lịch sử điểm danh đang chờ ghép từ nhánh Trường", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, AttendanceHistoryActivity.class)));
 
         findViewById(R.id.card_stats).setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng Thống kê & Xuất CSV đang chờ ghép từ nhánh Bình", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, StatsActivity.class)));
 
         findViewById(R.id.btn_account).setOnClickListener(v ->
                 Toast.makeText(this, "Chức năng Tài khoản / Đăng nhập đang chờ ghép từ nhánh Bình", Toast.LENGTH_SHORT).show());
