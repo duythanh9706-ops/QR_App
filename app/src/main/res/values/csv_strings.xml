@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_save">Lưu tệp CSV</string>
+    <string name="csv_share">Chia sẻ CSV</string>
+    <string name="csv_no_data">Chọn lớp và buổi học có dữ liệu để xuất CSV.</string>
+    <string name="csv_saved">Đã lưu tệp CSV.</string>
+    <string name="csv_failed">Không thể xuất CSV. Vui lòng thử lại.</string>
+    <string name="csv_share_title">Chia sẻ báo cáo điểm danh</string>
+</resources>

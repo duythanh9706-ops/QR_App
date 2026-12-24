@@ -49,7 +49,7 @@
                 </LinearLayout>
                 <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/progress_loading" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center" android:visibility="gone" android:indeterminate="true" app:indicatorSize="40dp" app:trackThickness="4dp" app:indicatorColor="@color/ui_primary" />
             </FrameLayout>
-            <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_export_csv" android:text="@string/ui_xuat_danh_sach_csv" app:icon="@drawable/ui_ic_download" app:iconGravity="textStart" android:layout_marginTop="12dp" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Primary" android:id="@+id/btn_export_csv" android:text="@string/ui_xuat_danh_sach_csv" app:icon="@drawable/ui_ic_download" app:iconGravity="textStart" android:layout_marginTop="12dp" />
             <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Button.Text" android:id="@+id/btn_add_attendance" android:text="@string/ui_diem_danh_bo_sung" app:icon="@drawable/ui_ic_edit" app:iconGravity="textStart" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/QrUi.Text.Caption" android:text="@string/attendance_roster_note" android:paddingBottom="8dp" />
         </LinearLayout>

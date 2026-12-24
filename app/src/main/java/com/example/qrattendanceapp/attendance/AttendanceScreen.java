@@ -23,6 +23,7 @@ public abstract class AttendanceScreen extends ManagementActivity {
     protected boolean loading, failed, writing;
     private int loadVersion;
     private AutoCompleteTextView classInput, sessionInput;
+    private final CsvActions csv = new CsvActions(this);
 
     protected abstract boolean allowAllSessions();
     protected abstract void render();
@@ -34,6 +35,7 @@ public abstract class AttendanceScreen extends ManagementActivity {
         selectedSession = state == null ? getIntent().getStringExtra(EXTRA_SESSION_CODE)
                 : state.getString("attendance_session");
         setupScreen(layout);
+        csv.bind(state);
         classInput = findViewById(R.id.et_class);
         sessionInput = findViewById(R.id.et_session);
         classInput.setKeyListener(null);
@@ -132,6 +134,7 @@ public abstract class AttendanceScreen extends ManagementActivity {
 
     protected void progress() {
         findViewById(R.id.progress_loading).setVisibility(loading ? View.VISIBLE : View.GONE);
+        csv.update();
     }
 
     @Override protected void message(int resource) {
@@ -142,6 +145,7 @@ public abstract class AttendanceScreen extends ManagementActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
+        csv.saveState(out);
         out.putString("attendance_class", selectedClass);
         out.putString("attendance_session", selectedSession);
         super.onSaveInstanceState(out);
